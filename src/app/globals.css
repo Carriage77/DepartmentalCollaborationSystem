@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 24% 97%;
+  --foreground: 216 24% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 216 24% 14%;
+  --primary: 190 78% 27%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 206 35% 93%;
+  --secondary-foreground: 207 42% 21%;
+  --muted: 214 26% 94%;
+  --muted-foreground: 216 12% 42%;
+  --accent: 42 88% 90%;
+  --accent-foreground: 34 70% 24%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 213 24% 85%;
+  --input: 213 24% 85%;
+  --ring: 190 78% 27%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(180deg, hsl(210 28% 98%) 0%, hsl(var(--background)) 280px);
+  color: hsl(var(--foreground));
+  font-family:
+    Arial,
+    "Microsoft YaHei",
+    "PingFang SC",
+    sans-serif;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.18);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .table-surface {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .table-surface thead {
+    background: hsl(210 28% 96%);
+    color: hsl(var(--muted-foreground));
+  }
+
+  .table-surface th {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .table-surface td {
+    padding: 12px 14px;
+    border-bottom: 1px solid hsl(var(--border));
+    vertical-align: middle;
+  }
+
+  .table-surface tbody tr {
+    background: hsl(var(--card));
+  }
+
+  .table-surface tbody tr:hover {
+    background: hsl(190 42% 97%);
+  }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+    gap: 12px;
+  }
+}
